@@ -235,12 +235,51 @@ h2 {
     & .shot { --phone-w: clamp(220px, (100svh - 14rem) * 600 / 1192, 280px); }
   }
 }
+/* The mascot comes in two layers cut from mascot.png, so the tail can wag
+   behind the body. The notes rise from the left ear cup, away from the phone. */
 .hero-mascot {
+  display: grid;
+  position: relative;
   inline-size: clamp(120px, 15vw, 190px);
   align-self: end;
   justify-self: start;
   translate: -55% 10px;
   filter: drop-shadow(0 16px 24px color-mix(in srgb, var(--sand-900) 12%, transparent));
+  & img { grid-area: 1 / 1; inline-size: 100%; }
+  & .note {
+    position: absolute;
+    inset-block-start: 34%;
+    inset-inline-start: 26%;
+    inline-size: 13%;
+    fill: #b06341;
+    opacity: 0;
+    &:nth-of-type(2) { fill: #608965; inline-size: 15%; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mascot {
+    /* Sways around its paws, as if it bobs along to the music. */
+    transform-origin: 52% 78%;
+    animation: sway 2.4s ease-in-out infinite alternate;
+    & .tail {
+      transform-origin: 38.6% 75.7%;
+      animation: wag 1.2s ease-in-out infinite alternate;
+    }
+    & .note { animation: float 4.5s ease-out calc(var(--i) * 1.5s) infinite; }
+  }
+  @keyframes sway {
+    from { rotate: -2deg; }
+    to { rotate: 2deg; }
+  }
+  @keyframes wag {
+    from { rotate: -3deg; }
+    to { rotate: 4deg; }
+  }
+  @keyframes float {
+    0% { opacity: 0; translate: 0 0; rotate: 12deg; scale: 0.6; }
+    20% { opacity: 0.85; }
+    100% { opacity: 0; translate: -90% -260%; rotate: -12deg; scale: 1; }
+  }
 }
 
 .rows { display: grid; gap: var(--space-lg); }
