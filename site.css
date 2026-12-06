@@ -46,6 +46,9 @@
   --radius-card: 24px;
   --radius-pill: 999px;
   --shadow-phone: 0 30px 60px -20px color-mix(in srgb, var(--sand-900) 35%, transparent);
+  /* A stronger ease-out than the built-in one, for things that react to you.
+     See https://github.com/emilkowalski/skills/tree/main/skills/animate */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -197,7 +200,12 @@ h2 {
   align-items: center;
   @media (width > 820px) { justify-content: start; }
 }
-.hero-actions { gap: var(--space-sm); }
+.hero-actions {
+  gap: var(--space-sm);
+  /* The store badge gives a little under the finger, like a real button. */
+  & img { transition: scale 160ms var(--ease-out); }
+  & a:active img { scale: 0.97; }
+}
 .badge-coming {
   padding: 0.5rem 1rem;
   border-radius: 8px;
@@ -374,7 +382,7 @@ h2 {
   }
   & p { color: var(--sand-600); max-inline-size: 26rem; }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       border-color: var(--green-200);
       box-shadow: 0 12px 32px color-mix(in srgb, var(--sand-900) 5%, transparent);
@@ -400,7 +408,7 @@ h2 {
     padding-block-end: 0;
     translate: 0 24px;
     @media (prefers-reduced-motion: no-preference) {
-      transition: translate 0.35s cubic-bezier(.2, .8, .2, 1);
+      transition: translate 250ms var(--ease-out);
     }
   }
   & .phone img { border-end-start-radius: 0; border-end-end-radius: 0; }
@@ -479,7 +487,7 @@ h2 {
       font-size: 1.5rem;
       line-height: 1;
       color: var(--green-700);
-      transition: rotate 0.2s;
+      transition: rotate 200ms var(--ease-out);
     }
   }
   & [open] summary::after { rotate: 45deg; }
