@@ -19,13 +19,16 @@
 }
 
 :root {
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-200: #bbf7d0;
-  --green-500: #22c55e;
-  --green-600: #16a34a;
-  --green-700: #15803d;
-  --green-800: #166534;
+  /* The app's greens, from lib/core/theme/app_theme.dart in the app repo:
+     700 is its primary, 100 its primaryPale and 50 its surfaceTinted. The
+     others sit in between, 500 keeps 3:1 against sand-100 for focus rings. */
+  --green-50: #e8f2eb;
+  --green-100: #d4eddf;
+  --green-200: #b3d8c2;
+  --green-500: #47926a;
+  --green-600: #3f8a62;
+  --green-700: #2d7a54;
+  --green-800: #1f5a3d;
   --sand-50: #faf8f5;
   --sand-100: #f5f0ea;
   --sand-200: #e8e0d4;
