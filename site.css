@@ -29,13 +29,13 @@
   --sand-50: #faf8f5;
   --sand-100: #f5f0ea;
   --sand-200: #e8e0d4;
-  --sand-500: #96836a;
   --sand-600: #6b5d4a;
   --sand-700: #4a4035;
   --sand-800: #2d2620;
   --sand-900: #1a1612;
   /* Lighter than body text but still 4.9:1 on sand-50 and 4.6:1 on sand-100,
-     so it passes WCAG AA for small text. sand-500 is only 3.4:1. */
+     so it passes WCAG AA for small text. The next lighter sand, #96836a, is
+     only 3.4:1. */
   --text-muted: #7a6a55;
   --font: 'Nunito', system-ui, sans-serif;
   --max-w: 65rem;
@@ -67,7 +67,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 {
+  color: var(--sand-900);
+  font-weight: 800;
+  text-wrap: balance;
+}
 p, li { text-wrap: pretty; }
 img { display: block; max-inline-size: 100%; height: auto; }
 
@@ -117,9 +121,7 @@ main > section {
 h2 {
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   line-height: 1.2;
-  color: var(--sand-900);
   margin-block-end: var(--space-sm);
-  font-weight: 800;
 }
 .subtitle {
   color: var(--text-muted);
@@ -169,9 +171,7 @@ h2 {
   & h1 {
     font-size: clamp(2.4rem, 5.5vw, 3.8rem);
     line-height: 1.1;
-    color: var(--sand-900);
     margin-block-end: var(--space-md);
-    font-weight: 800;
     letter-spacing: -0.01em;
     & em { font-style: normal; color: var(--green-700); }
   }
@@ -296,8 +296,6 @@ h2 {
   & h3 {
     font-size: clamp(1.6rem, 3.2vw, 2.2rem);
     line-height: 1.2;
-    font-weight: 800;
-    color: var(--sand-900);
     margin-block-end: var(--space-sm);
   }
   & p {
@@ -372,8 +370,6 @@ h2 {
 
   & h3 {
     font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--sand-900);
     margin-block-end: 0.5rem;
   }
   & p { color: var(--sand-600); max-inline-size: 26rem; }
@@ -538,8 +534,6 @@ h2 {
 
   & h1 {
     font-size: clamp(1.6rem, 1rem + 3vw, 2rem);
-    font-weight: 800;
-    color: var(--sand-900);
     margin-block-end: 0.5rem;
   }
   & h2 {
