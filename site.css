@@ -243,7 +243,7 @@ h2 {
     /* Grows the phone to 280px, but keeps all of it on screen on short
        laptop displays. svh rather than dvh, so it doesn't resize while
        mobile browser toolbars slide in and out. */
-    & .shot { --phone-w: clamp(220px, (100svh - 14rem) * 600 / 1192, 280px); }
+    & .shot { --phone-w: clamp(220px, (100svh - 14rem) * 600 / 1188, 280px); }
   }
 }
 /* The mascot comes in two layers cut from mascot.png, so the tail can wag
