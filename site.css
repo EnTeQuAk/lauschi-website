@@ -104,6 +104,7 @@ footer {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   justify-content: center;
   gap: var(--space-sm) var(--space-md);
   margin-block-end: var(--space-sm);
@@ -219,6 +220,9 @@ h2 {
   font-weight: 600;
 }
 .trust {
+  /* Evens out the lines when the list wraps, 2 + 2 instead of 3 + 1.
+     Browsers without balance keep the plain wrap from above. */
+  flex-wrap: balance;
   gap: 0.4rem 1.4rem;
   list-style: none;
   margin-block-start: var(--space-md);
@@ -498,6 +502,23 @@ h2 {
   & p {
     margin-block-start: 0.5rem;
     color: var(--sand-600);
+  }
+}
+/* Slides the answer open and closed. Browsers without ::details-content
+   drop this rule and open the answer at once, and without interpolate-size
+   the height jumps instead of sliding. allow-discrete keeps the answer
+   visible until the closing slide is done. hidden rather than clip, because
+   only hidden starts a new formatting context, which keeps the answer's top
+   margin inside the sliding box instead of jumping away at the end. */
+@media (prefers-reduced-motion: no-preference) {
+  .questions details {
+    interpolate-size: allow-keywords;
+    &::details-content {
+      block-size: 0;
+      overflow: hidden;
+      transition: block-size 250ms var(--ease-out), content-visibility 250ms allow-discrete;
+    }
+    &[open]::details-content { block-size: auto; }
   }
 }
 
